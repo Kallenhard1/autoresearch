@@ -1,0 +1,17 @@
+# Node
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "name": "Neuro-Metabolic Playground",
+    "version": "0.1.0",
+    "valueSemantics": "Every node value is in [0, 1]. 0.5 represents a typical / balanced state. For input nodes the value is set directly by the user (slider). For derived nodes the value is computed from incoming edges, centered on 0.5.",
+    "disclaimer": "Educational systems-thinking sandbox only. Not medical advice, diagnosis, or treatment. The numbers are illustrative, not clinically validated."
+  },
+  "nodes": [
+    { "id": "MTHFR", "type": "gene", "label": "MTHFR", "input": true, "default": 0.5, "description": "Folate-cycle enzyme. Drives methylation by producing 5-MTHF." },
+    { "id": "MTRR", "type": "gene", "label": "MTRR", "input": true, "default": 0.5, "description": "Recycles B12 to keep the methionine synthase reaction running." },
+    { "id": "COMT", "type": "gene", "label": "COMT", "input": true, "default": 0.5, "description": "Breaks down dopamine and norepinephrine. High activity lowers them." },
+    { "id": "MAOA", "type": "gene", "label": "MAOA", "input": true, "default": 0.5, "description": "Degrades monoamines (dopamine, serotonin, norepinephrine)." },
+    { "id": "GAD1", "type": "gene", "label": "GAD1", "input": true, "default": 0.5, "description": "Converts glutamate to GABA. Higher activity raises GABA." },
+    { "id": "SOD2", "type": "gene", "label": "SOD2", "input": true, "default": 0.5, "description": "Mitochondrial antioxidant enzyme. Lowers oxidative stress." },
+    { "id": "GSTP1", "type": "gene", "label": "GSTP1", "input": true, "default": 0.5, "description": "Phase-II detoxification enzyme." },
+    { "id": "FADS2", "type": "gene", "label": "FADS2", "input": true, "default": 0.5, "description": "Desaturase for long-chain fatty acid (DHA) synthesis." },
+    { "id": "HFE", "type": "gene", "label": "HFE", "input": true, "default": 0.5, "description": "Regulates iron absorption and availability." },
+    { "id": "SLC30A8", "type": "gene", "label": "SLC30A8", "input": true, "default": 0.5, "description": "Zinc transporter." },
+
+    { "id": "Folate", "type": "nutrient", "label": "Folate", "input": true, "default": 0.5, "description": "Methyl donor feeding the folate cycle." },
+    { "id": "B12", "type": "nutrient", "label": "B12", "input": true, "default": 0.5, "description": "Cofactor for methionine synthase / methylation." },
+    { "id": "Iron", "type": "nutrient", "label": "Iron", "input": true, "default": 0.5, "description": "Cofactor for mitochondrial energy and dopamine synthesis." },
+    { "id": "Zinc", "type": "nutrient", "label": "Zinc", "input": true, "default": 0.5, "description": "Cofactor for detoxification and GABA signalling." },
+    { "id": "DHA", "type": "nutrient", "label": "DHA", "input": true, "default": 0.5, "description": "Omega-3 fatty acid; anti-inflammatory, supports serotonin." },
+
+    { "id": "Methylation", "type": "process", "label": "Methylation", "description": "Central methyl-transfer process that builds neurotransmitters." },
+    { "id": "Detoxification", "type": "process", "label": "Detoxification", "description": "Clears reactive metabolites and toxins." },
+    { "id": "OxidativeStress", "type": "process", "label": "Oxidative Stress", "description": "Reactive-oxygen load. High is damaging." },
+    { "id": "Mitochondria", "type": "process", "label": "Mitochondrial Energy", "description": "Cellular ATP production capacity." },
+    { "id": "Inflammation", "type": "process", "label": "Inflammation", "description": "Systemic inflammatory tone. High is damaging." },
+
+    { "id": "Dopamine", "type": "neurotransmitter", "label": "Dopamine", "description": "Drive, focus, motivation, reward." },
+    { "id": "Serotonin", "type": "neurotransmitter", "label": "Serotonin", "description": "Mood, calm, sleep regulation." },
+    { "id": "GABA", "type": "neurotransmitter", "label": "GABA", "description": "Primary inhibitory / calming neurotransmitter." },
+    { "id": "Norepinephrine", "type": "neurotransmitter", "label": "Norepinephrine", "description": "Alertness, arousal, stress response." },
+
+    { "id": "Cortisol", "type": "hormone", "label": "Cortisol", "description": "Stress hormone. Drives inflammation and disrupts sleep." },
+
+    { "id": "Focus", "type": "output", "label": "Focus", "goodDirection": "high", "description": "Sustained attention and concentration." },
+    { "id": "Anxiety", "type": "output", "label": "Anxiety", "goodDirection": "low", "description": "Felt tension and worry." },
+    { "id": "Mood", "type": "output", "label": "Mood", "goodDirection": "high", "description": "Baseline emotional tone." },
+    { "id": "Energy", "type": "output", "label": "Energy", "goodDirection": "high", "description": "Physical and mental energy." },
+    { "id": "Sleep", "type": "output", "label": "Sleep", "goodDirection": "high", "description": "Sleep quality / restfulness." },
+    { "id": "Motivation", "type": "output", "label": "Motivation", "goodDirection": "high", "description": "Goal-directed drive." },
+    { "id": "Impulsivity", "type": "output", "label": "Impulsivity", "goodDirection": "low", "description": "Tendency to act without inhibition." }
+  ],
+  "edges": [
+    { "source": "MTHFR", "target": "Methylation", "weight": 0.8 },
+    { "source": "MTRR", "target": "Methylation", "weight": 0.5 },
+    { "source": "COMT", "target": "Dopamine", "weight": -0.7 },
+    { "source": "COMT", "target": "Norepinephrine", "weight": -0.5 },
+    { "source": "MAOA", "target": "Dopamine", "weight": -0.4 },
+    { "source": "MAOA", "target": "Serotonin", "weight": -0.4 },
+    { "source": "MAOA", "target": "Norepinephrine", "weight": -0.4 },
+    { "source": "GAD1", "target": "GABA", "weight": 0.8 },
+    { "source": "SOD2", "target": "OxidativeStress", "weight": -0.7 },
+    { "source": "GSTP1", "target": "Detoxification", "weight": 0.7 },
+    { "source": "FADS2", "target": "DHA", "weight": 0.4 },
+    { "source": "HFE", "target": "Iron", "weight": 0.6 },
+    { "source": "SLC30A8", "target": "Zinc", "weight": 0.5 },
+
+    { "source": "Folate", "target": "Methylation", "weight": 0.6 },
+    { "source": "B12", "target": "Methylation", "weight": 0.5 },
+    { "source": "B12", "target": "MTRR", "weight": 0.3 },
+    { "source": "Iron", "target": "Mitochondria", "weight": 0.5 },
+    { "source": "Iron", "target": "Dopamine", "weight": 0.2 },
+    { "source": "Zinc", "target": "Detoxification", "weight": 0.3 },
+    { "source": "Zinc", "target": "GABA", "weight": 0.2 },
+    { "source": "DHA", "target": "Inflammation", "weight": -0.4 },
+    { "source": "DHA", "target": "Serotonin", "weight": 0.2 },
+
+    { "source": "Methylation", "target": "Dopamine", "weight": 0.6 },
+    { "source": "Methylation", "target": "Norepinephrine", "weight": 0.3 },
+    { "source": "Detoxification", "target": "OxidativeStress", "weight": -0.5 },
+    { "source": "OxidativeStress", "target": "Mitochondria", "weight": -0.6 },
+    { "source": "OxidativeStress", "target": "Inflammation", "weight": 0.5 },
+    { "source": "Inflammation", "target": "Mitochondria", "weight": -0.4 },
+    { "source": "Inflammation", "target": "Serotonin", "weight": -0.4 },
+    { "source": "Inflammation", "target": "Methylation", "weight": -0.3 },
+
+    { "source": "Dopamine", "target": "Focus", "weight": 0.4 },
+    { "source": "Dopamine", "target": "Motivation", "weight": 0.5 },
+    { "source": "Dopamine", "target": "Mood", "weight": 0.3 },
+    { "source": "Dopamine", "target": "Impulsivity", "weight": 0.3 },
+    { "source": "Serotonin", "target": "Mood", "weight": 0.5 },
+    { "source": "Serotonin", "target": "Anxiety", "weight": -0.3 },
+    { "source": "Serotonin", "target": "Sleep", "weight": 0.3 },
+    { "source": "Serotonin", "target": "Impulsivity", "weight": -0.4 },
+    { "source": "GABA", "target": "Anxiety", "weight": -0.3 },
+    { "source": "GABA", "target": "Sleep", "weight": 0.4 },
+    { "source": "GABA", "target": "Impulsivity", "weight": -0.3 },
+    { "source": "Norepinephrine", "target": "Focus", "weight": 0.3 },
+    { "source": "Norepinephrine", "target": "Energy", "weight": 0.2 },
+    { "source": "Norepinephrine", "target": "Anxiety", "weight": 0.2 },
+
+    { "source": "Cortisol", "target": "Anxiety", "weight": 0.4 },
+    { "source": "Cortisol", "target": "Inflammation", "weight": 0.4 },
+    { "source": "Cortisol", "target": "Sleep", "weight": -0.4 },
+    { "source": "Cortisol", "target": "Mood", "weight": -0.2 },
+
+    { "source": "Mitochondria", "target": "Energy", "weight": 0.4 },
+    { "source": "Iron", "target": "Energy", "weight": 0.3 },
+    { "source": "Sleep", "target": "Energy", "weight": 0.3 },
+
+    { "source": "Energy", "target": "Focus", "weight": 0.2 },
+    { "source": "Sleep", "target": "Focus", "weight": 0.2 },
+    { "source": "Anxiety", "target": "Focus", "weight": -0.2 },
+
+    { "source": "Inflammation", "target": "Anxiety", "weight": 0.3 },
+    { "source": "Anxiety", "target": "Cortisol", "weight": 0.5 }
+  ],
+  "medications": [
+    { "id": "methylphenidate", "label": "Methylphenidate", "category": "stimulant", "description": "Raises dopamine and norepinephrine availability.", "effects": [ { "target": "Dopamine", "delta": 0.30 }, { "target": "Norepinephrine", "delta": 0.15 } ] },
+    { "id": "ssri", "label": "SSRI", "category": "antidepressant", "description": "Increases synaptic serotonin.", "effects": [ { "target": "Serotonin", "delta": 0.25 } ] },
+    { "id": "bupropion", "label": "Bupropion", "category": "antidepressant", "description": "Raises dopamine and norepinephrine.", "effects": [ { "target": "Dopamine", "delta": 0.15 }, { "target": "Norepinephrine", "delta": 0.20 } ] },
+    { "id": "lmethylfolate", "label": "L-Methylfolate", "category": "supplement", "description": "Bypasses MTHFR to support methylation.", "effects": [ { "target": "Methylation", "delta": 0.20 }, { "target": "Folate", "delta": 0.15 } ] },
+    { "id": "b12", "label": "Vitamin B12", "category": "supplement", "description": "Supports methylation via MTRR recycling.", "effects": [ { "target": "MTRR", "delta": 0.15 }, { "target": "B12", "delta": 0.20 } ] },
+    { "id": "magnesium", "label": "Magnesium", "category": "supplement", "description": "Supports GABAergic calming tone.", "effects": [ { "target": "GABA", "delta": 0.15 } ] },
+    { "id": "omega3", "label": "Omega-3 (Fish Oil)", "category": "supplement", "description": "Anti-inflammatory; supports DHA status.", "effects": [ { "target": "DHA", "delta": 0.20 }, { "target": "Inflammation", "delta": -0.15 } ] }
+  ]
+}
